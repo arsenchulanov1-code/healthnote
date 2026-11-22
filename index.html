@@ -395,6 +395,11 @@ body.card-mode main, body.card-mode footer, body.card-mode nav.links{display:non
   .pc-103{font:800 8pt/1.2 Arial,sans-serif}
 }
 .cv-edit-note{max-width:44ch;margin:-4px auto 0;text-align:center;font-size:14px;line-height:1.5;color:var(--muted)}
+.otp-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.cloud-ctl{display:grid;gap:10px;justify-items:center;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);text-align:center}
+.linkish{background:none;border:0;padding:4px;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer}
+.linkish:hover{color:var(--danger)}
+.cv-loading{padding:28px 24px;color:var(--muted)}
 .import-note{margin:0 0 18px;padding:12px 16px;border-radius:var(--r-md);border:1px solid color-mix(in srgb,var(--jade) 45%,var(--line));background:color-mix(in srgb,var(--jade) 10%,transparent);font-size:15px;line-height:1.45}
 /* first aid inside the scanned card */
 .ecard-allergies{box-shadow:inset 4px 0 0 var(--danger)}
@@ -1642,7 +1647,7 @@ footer .foot{container-type:inline-size}
 </style>
 <script>/* libraries start downloading in parallel without blocking the page; an emergency card link (#card-…) skips them, so the card opens at once */
 (function(){var L=["https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js","https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js","https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js","https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"];
-if(/^#card-/.test(location.hash)){window.__libs=Promise.resolve();return;}
+if(/^#c(ard)?-/.test(location.hash)){window.__libs=Promise.resolve();return;}
 window.__libsLoaded=true;var h=document.head;
 window.__libs=Promise.all(L.map(function(u){return new Promise(function(r){var s=document.createElement("script");s.src=u;s.async=false;s.onload=s.onerror=function(){r();};h.appendChild(s);});}));})();</script>
 </head>
@@ -1650,7 +1655,7 @@ window.__libs=Promise.all(L.map(function(u){return new Promise(function(r){var s
 <canvas id="bgfx" aria-hidden="true"></canvas>
 <div class="preloader" id="preloader" hidden aria-hidden="true"><div class="pl-bg"></div><div class="pl-panel"><div class="pl-top"><span class="logo"><svg class="mark" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle class="mk-ring" cx="20" cy="21" r="14" fill="none" stroke="var(--jade)" stroke-width="4" stroke-linecap="round" stroke-dasharray="66 22"/><rect class="mk-disp" x="25.7" y="7.1" width="11" height="11" rx="3" fill="#EEF1F6" transform="rotate(-37 31.2 12.6)"/><path class="mk-pulse" pathLength="1" d="M10.5 21h4.5l2.6-6.5 4.4 13 2.6-6.5h4.9" fill="none" stroke="#EEF1F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="name"><b>Health</b>Note</span></span><span class="pl-tag">Emergency&nbsp;ID&nbsp;·&nbsp;2026</span></div><div class="pl-mid"><svg class="pl-ecg" viewBox="0 0 1000 120" preserveAspectRatio="none"><path class="g" d="M0 60 H300 L320 60 L335 48 L350 60 L380 60 L395 72 L415 8 L438 110 L455 60 L520 60 L545 40 L575 60 H1000"/><path class="f" pathLength="1" d="M0 60 H300 L320 60 L335 48 L350 60 L380 60 L395 72 L415 8 L438 110 L455 60 L520 60 L545 40 L575 60 H1000"/></svg><div class="pl-count"><span id="plNum">000</span><small>%</small></div><div class="pl-bar"><i></i></div></div><div class="pl-foot"><span id="plMsg"></span><span class="skip-hint" id="plSkip"></span></div></div></div>
 <script>/* show the preloader before the heavy scripts arrive; never for an emergency card link */
-(function(){var d=document.documentElement,p=document.getElementById("preloader");var calm=false;try{var m=localStorage.getItem("hn_motion");calm=m==='"off"'||(m===null&&matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){calm=matchMedia("(prefers-reduced-motion: reduce)").matches;}if(calm)d.classList.add("calm");if(calm||/^#card-/.test(location.hash)||!p) return;d.classList.add("preloading");p.hidden=false;setTimeout(function(){if(d.classList.contains("preloading")){d.classList.remove("preloading");d.classList.add("intro");p.hidden=true;}},9000);})();</script>
+(function(){var d=document.documentElement,p=document.getElementById("preloader");var calm=false;try{var m=localStorage.getItem("hn_motion");calm=m==='"off"'||(m===null&&matchMedia("(prefers-reduced-motion: reduce)").matches);}catch(e){calm=matchMedia("(prefers-reduced-motion: reduce)").matches;}if(calm)d.classList.add("calm");if(calm||/^#c(ard)?-/.test(location.hash)||!p) return;d.classList.add("preloading");p.hidden=false;setTimeout(function(){if(d.classList.contains("preloading")){d.classList.remove("preloading");d.classList.add("intro");p.hidden=true;}},9000);})();</script>
 <div class="curtain" id="curtain" hidden aria-hidden="true"><div class="cur-cols"><i></i><i></i><i></i><i></i><i></i></div><div class="cur-mid"><svg class="mark" width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><circle class="mk-ring" cx="20" cy="21" r="14" fill="none" stroke="var(--jade)" stroke-width="4" stroke-linecap="round" stroke-dasharray="66 22"/><rect class="mk-disp" x="25.7" y="7.1" width="11" height="11" rx="3" fill="#EEF1F6" transform="rotate(-37 31.2 12.6)"/><path class="mk-pulse" pathLength="1" d="M10.5 21h4.5l2.6-6.5 4.4 13 2.6-6.5h4.9" fill="none" stroke="#EEF1F6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="cur-k" id="curK"></span><b class="cur-t" id="curTitle"></b></div></div>
 
 <a class="skip" href="#stats" data-i="skipLink"></a>
@@ -1721,9 +1726,10 @@ window.__libs=Promise.all(L.map(function(u){return new Promise(function(r){var s
       </section>
       <p class="form-note" data-i="cvNote"></p>
     </article>
+    <article class="ecard" id="cvLoading" hidden><p class="cv-loading" data-i="cvLoading"></p></article>
     <article class="ecard" id="cvError" hidden>
-      <div class="ecard-top"><h1 data-i="cvErrH"></h1></div>
-      <p class="form-note" data-i="cvErrP"></p>
+      <div class="ecard-top"><h1 data-i="cvErrH" id="cvErrH"></h1></div>
+      <p class="form-note" data-i="cvErrP" id="cvErrP"></p>
     </article>
     <div class="cv-actions"><a class="btn btn-primary" href="#account" data-i="cvCreate" id="cvCreateBtn"></a><button class="btn btn-ghost" type="button" id="cvEdit" data-i="cvEdit" hidden></button><a class="btn btn-ghost" href="#about" data-i="cvAbout"></a></div>
     <p class="cv-edit-note" id="cvEditNote" data-i="cvEditNote" hidden></p>
@@ -2027,6 +2033,25 @@ window.__libs=Promise.all(L.map(function(u){return new Promise(function(r){var s
           </div>
           <button class="btn btn-primary" type="submit" data-i="btnLogin"></button>
         </form>
+
+        <form id="otpForm" novalidate hidden>
+          <div class="field">
+            <label for="otpEmail" data-i="fEmail"></label>
+            <input id="otpEmail" type="email" autocomplete="email" placeholder="name@example.com" required>
+            <div class="err" id="otpEmailErr"></div>
+          </div>
+          <div class="field" id="otpCodeField" hidden>
+            <label for="otpCode" data-i="otpCodeL"></label>
+            <input id="otpCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10" pattern="[0-9]*">
+            <div class="hint" id="otpSentTo"></div>
+            <div class="err" id="otpCodeErr"></div>
+          </div>
+          <div class="otp-row">
+            <button class="btn btn-primary" type="submit" id="otpSubmit" data-i="otpSend"></button>
+            <button class="btn btn-ghost btn-sm" type="button" id="otpAgain" data-i="otpAgain" hidden></button>
+          </div>
+          <p class="form-note" data-i="otpNote"></p>
+        </form>
       </div>
 
       <aside class="auth-preview" id="authPreview">
@@ -2122,6 +2147,11 @@ window.__libs=Promise.all(L.map(function(u){return new Promise(function(r){var s
             <button class="btn btn-ghost btn-sm" type="button" id="printBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg><span data-i="qrPrint"></span></button>
           </div>
           <p class="form-note" data-i="qrHint"></p>
+          <div class="cloud-ctl" id="cloudCtl" hidden>
+            <p class="form-note" data-i="cloudPerm"></p>
+            <button class="btn btn-ghost btn-sm" type="button" id="rotateBtn" data-i="rotateBtn"></button>
+            <button class="linkish" type="button" id="wipeBtn" data-i="wipeBtn"></button>
+          </div>
         </aside>
       </div>
     </div>
@@ -2553,11 +2583,73 @@ ru:{apCap:"Так вашу карточку увидит человек, кот�
 kk:{apCap:"Білезіктегі QR‑кодты сканерлеген адам карточкаңызды осылай көреді.", apAllergy:"Пенициллин"},
 en:{apCap:"This is how your card looks to someone who scans the QR code on the bracelet.", apAllergy:"Penicillin"}};
 for(const l in T14) Object.assign(T[l],T14[l]);
+/* Supabase mode: sign-in by e-mail code, permanent bracelet code */
+const T15={
+ru:{otpCodeL:"Код из письма", otpSend:"Получить код на почту", otpLogin:"Войти", otpAgain:"Другая почта",
+  otpNote:"Пароль не нужен. Пришлём на почту код для входа, и карточку можно будет править с любого телефона.",
+  otpSent:"Отправили код на {email}. Письмо может прийти в течение минуты, загляните в «Спам».", otpBad:"Код не подходит. Проверьте цифры или запросите новый.",
+  otpWait:"Слишком много попыток. Подождите минуту и попробуйте снова.",
+  cloudPerm:"Этот QR‑код постоянный: его можно выгравировать на браслете. Когда вы меняете данные и сохраняете, карточка обновляется, а код остаётся тем же.",
+  rotateBtn:"Браслет потерян? Сменить код", rotateAsk:"Старый QR‑код перестанет открывать карточку, а на браслете или наклейке понадобится новый. Сменить код?",
+  rotateDone:"Готово. Старый код больше не работает", wipeBtn:"Удалить мою карточку с сервера",
+  wipeAsk:"Карточка будет удалена с сервера, QR‑код перестанет работать. Это нельзя отменить. Удалить?", wipeDone:"Карточка удалена",
+  cUnsaved:"Есть несохранённые изменения", cSaved:"Сохранено. По QR‑коду уже открывается новая версия", cNetErr:"Не получилось связаться с сервером. Проверьте интернет и попробуйте ещё раз.",
+  cMoved:"Перенесли медкарту из этого браузера. Проверьте её и нажмите «Сохранить»",
+  cvLoading:"Открываем медкарту…", cvNetH:"Нет связи", cvNetP:"Не удалось загрузить карточку. Проверьте интернет и отсканируйте код ещё раз. Если человеку плохо, звоните 103.",
+  cvGoneH:"Карточка не найдена", cvGoneP:"Владелец удалил её или сменил код. Если человеку плохо, звоните 103.",
+  c_s1h:"Войдите по почте", c_s1p:"Пароль не нужен: пришлём код в письме.",
+  c_f4p:"Вы сами выбираете, что увидит человек, отсканировавший код. Остальное видите только вы.",
+  c_accUserP:"QR‑код постоянный, а данные обновляются, когда вы нажимаете «Сохранить». Править карточку можно с любого телефона.",
+  c_a3:"На защищённом сервере. По QR‑коду открываются только поля, которые вы отметили. Остальное видите только вы после входа. Карточку можно удалить в любой момент.",
+  c_cvNote:"Данные показаны с разрешения владельца. Карточка не заменяет медицинские документы."},
+kk:{otpCodeL:"Хаттағы код", otpSend:"Поштаға код алу", otpLogin:"Кіру", otpAgain:"Басқа пошта",
+  otpNote:"Құпиясөз керек емес. Поштаға кіру коды келеді, карточканы кез келген телефоннан түзетуге болады.",
+  otpSent:"Код {email} мекенжайына жіберілді. Хат бір минут ішінде келеді, «Спам» қалтасын да қараңыз.", otpBad:"Код сәйкес емес. Сандарды тексеріңіз немесе жаңа код сұраңыз.",
+  otpWait:"Әрекет тым көп. Бір минут күтіп, қайталап көріңіз.",
+  cloudPerm:"Бұл QR‑код тұрақты: оны білезікке ойып жазуға болады. Деректерді өзгертіп сақтағанда карточка жаңарады, ал код сол күйі қалады.",
+  rotateBtn:"Білезік жоғалды ма? Кодты ауыстыру", rotateAsk:"Ескі QR‑код карточканы ашпайды, білезікке немесе жапсырмаға жаңа код керек болады. Кодты ауыстырайық па?",
+  rotateDone:"Дайын. Ескі код енді жұмыс істемейді", wipeBtn:"Карточкамды серверден жою",
+  wipeAsk:"Карточка серверден жойылады, QR‑код жұмыс істемейді. Мұны қайтару мүмкін емес. Жоямыз ба?", wipeDone:"Карточка жойылды",
+  cUnsaved:"Сақталмаған өзгерістер бар", cSaved:"Сақталды. QR‑код бойынша жаңа нұсқа ашылады", cNetErr:"Сервермен байланыс болмады. Интернетті тексеріп, қайталап көріңіз.",
+  cMoved:"Медкарта осы браузерден көшірілді. Тексеріп, «Сақтау» батырмасын басыңыз",
+  cvLoading:"Медкарта ашылып жатыр…", cvNetH:"Байланыс жоқ", cvNetP:"Карточка жүктелмеді. Интернетті тексеріп, кодты қайта сканерлеңіз. Адамның жағдайы нашар болса, 103‑ке қоңырау шалыңыз.",
+  cvGoneH:"Карточка табылмады", cvGoneP:"Иесі оны жойған немесе кодты ауыстырған. Адамның жағдайы нашар болса, 103‑ке қоңырау шалыңыз.",
+  c_s1h:"Поштамен кіріңіз", c_s1p:"Құпиясөз керек емес: хатпен код жібереміз.",
+  c_f4p:"Кодты сканерлеген адам не көретінін өзіңіз таңдайсыз. Қалғанын тек сіз көресіз.",
+  c_accUserP:"QR‑код тұрақты, ал деректер «Сақтау» батырмасын басқанда жаңарады. Карточканы кез келген телефоннан түзетуге болады.",
+  c_a3:"Қорғалған серверде. QR‑код бойынша тек сіз белгілеген өрістер ашылады. Қалғанын кіргеннен кейін тек сіз көресіз. Карточканы кез келген уақытта жоюға болады.",
+  c_cvNote:"Деректер иесінің рұқсатымен көрсетілген. Карточка медициналық құжаттарды алмастырмайды."},
+en:{otpCodeL:"Code from the email", otpSend:"Email me a code", otpLogin:"Sign in", otpAgain:"Use another email",
+  otpNote:"No password needed. We'll email you a sign-in code, and you can edit your card from any phone.",
+  otpSent:"We sent a code to {email}. It may take a minute; check your spam folder too.", otpBad:"That code doesn't match. Check the digits or ask for a new one.",
+  otpWait:"Too many attempts. Wait a minute and try again.",
+  cloudPerm:"This QR code is permanent, so you can engrave it on a bracelet. When you change and save your data, the card updates and the code stays the same.",
+  rotateBtn:"Lost your bracelet? Change the code", rotateAsk:"The old QR code will stop opening your card, and your bracelet or sticker will need the new one. Change the code?",
+  rotateDone:"Done. The old code no longer works", wipeBtn:"Delete my card from the server",
+  wipeAsk:"Your card will be deleted from the server and the QR code will stop working. This can't be undone. Delete it?", wipeDone:"Card deleted",
+  cUnsaved:"You have unsaved changes", cSaved:"Saved. The QR code now opens the new version", cNetErr:"Couldn't reach the server. Check your connection and try again.",
+  cMoved:"We brought over the card from this browser. Check it and press Save",
+  cvLoading:"Opening the medical card…", cvNetH:"No connection", cvNetP:"The card couldn't load. Check the internet and scan the code again. If the person is unwell, call 103.",
+  cvGoneH:"Card not found", cvGoneP:"The owner deleted it or changed the code. If the person is unwell, call 103.",
+  c_s1h:"Sign in with email", c_s1p:"No password: we'll email you a code.",
+  c_f4p:"You choose what a person scanning the code sees. Everything else is visible only to you.",
+  c_accUserP:"The QR code is permanent, and the data updates when you press Save. Edit your card from any phone.",
+  c_a3:"On a secure server. The QR code opens only the fields you ticked. Everything else is visible only to you after signing in. You can delete the card at any time.",
+  c_cvNote:"Shown with the owner's permission. The card does not replace medical documents."}};
+for(const l in T15) Object.assign(T[l],T15[l]);
 
 /* ---------- card link codec ---------- */
 // Адрес, на который ведёт QR-код. После размещения сайта впишите сюда его адрес, например "https://healthnote.kz/".
 const PUBLIC_URL = "https://arsenchulanov1-code.github.io/healthnote/";
 const ARTIFACT_URL = "https://claude.ai/artifact/726TYgEkY6PuLhYzBCYgma";
+// Supabase: постоянные карточки для браслетов и вход по коду из письма. Как подключить: supabase/README.md.
+// Пока поля пустые, сайт работает по-старому: аккаунт в браузере, все данные в самой ссылке QR-кода.
+const SB_URL = "";   // например "https://abcdefgh.supabase.co"
+const SB_KEY = "";   // публичный anon key (Project Settings → API). Секретный service_role сюда не вписывать!
+const CLOUD = !!(SB_URL && SB_KEY);
+const CLOUD_ID_RX = /^#c-([2-9a-hjkmnp-z]{10})$/;
+// texts that promised "everything stays in your browser" are no longer true with a server
+if(CLOUD) for(const l in T15) for(const k of ['s1h','s1p','f4p','accUserP','a3','cvNote']) T[l][k]=T15[l]['c_'+k];
 function baseUrl(){
   if(PUBLIC_URL) return PUBLIC_URL.replace(/#.*$/,'');
   let framed=false; try{ framed = window.top!==window.self; }catch(e){ framed=true; }
@@ -2596,8 +2688,9 @@ const store = {
 };
 let lang = store.get('hn_lang') || 'ru'; if(!T[lang]) lang='ru';
 const t = k => T[lang][k] ?? T.ru[k] ?? k;
-let users = store.get('hn_users') || {};
-let session = store.get('hn_session');
+// with Supabase the signed-in card lives on the server and only in memory here
+let users = CLOUD ? {} : store.get('hn_users') || {};
+let session = CLOUD ? null : store.get('hn_session');
 
 /* ---------- theme ---------- */
 const savedTheme = store.get('hn_theme'); if(savedTheme) root.dataset.theme = savedTheme;
@@ -2774,7 +2867,7 @@ $('loginForm').addEventListener('submit',async e=>{
   if(u.pass!==await hash($('logPass').value)){ setErr('logPass','eWrong'); $('logPass').focus(); return; }
   session=email; store.set('hn_session',session); $('loginForm').reset(); render(true); toast(t('tLogin'));
 });
-$('logoutBtn').onclick=()=>{ session=null; store.del('hn_session'); render(true); toast(t('tLogout')); };
+$('logoutBtn').onclick=()=>{ if(CLOUD){ cloudLogout(); return; } session=null; store.del('hn_session'); render(true); toast(t('tLogout')); };
 
 /* ---------- medical card ---------- */
 const F={name:'mName',birth:'mBirth',blood:'mBlood',allergy:'mAllergy',allergies:'mAllergies',meds:'mMeds',cond:'mCond',phone:'mPhone'};
@@ -2795,24 +2888,26 @@ document.querySelectorAll('.swatch').forEach(s=>s.addEventListener('click',()=>{
 
 let lastText='', drawSeq=0;
 async function drawQr(animate){
-  const seq=++drawSeq, c=readCard(), code=await cardCode(c); if(seq!==drawSeq) return;
-  const text=baseUrl()+'#card-'+code, px=+$('qrSize').value;
-  $('openCard').href='#card-'+code;
+  const seq=++drawSeq, c=readCard(), code=CLOUD ? '' : await cardCode(c); if(seq!==drawSeq) return;
+  const hash=CLOUD ? (cloud.id ? '#c-'+cloud.id : '') : '#card-'+code;   // with Supabase the code is permanent: edits change the data, not the QR
+  const text=hash ? baseUrl()+hash : '', px=+$('qrSize').value;
+  $('openCard').href=hash||'#account';
   $('qrSizeVal').textContent=px+' px';
   const filled=Object.keys(F).filter(k=>c[k]).length, pct=Math.round(filled/Object.keys(F).length*100);
   $('completeVal').textContent=pct+'%'; $('completeBar').style.setProperty('--w',pct+'%');
-  const r=qrSvg(text,px), fr=$('qrFrame');
+  const r=text && qrSvg(text,px), fr=$('qrFrame');
   if(!r){ fr.innerHTML=''; $('qrMeta').textContent=t('qrFail'); return; }
   fr.innerHTML=r.svg;
   $('qrMeta').textContent=`${text.length} ${t('chars')} · ${r.n}×${r.n} ${t('dots')}`;
   if(animate&&text!==lastText){ fr.classList.remove('scan'); void fr.offsetWidth; fr.classList.add('scan'); }
   lastText=text; updatePlate();
 }
-let deb; const live=()=>{ $('savedNote').textContent=''; clearTimeout(deb); deb=setTimeout(()=>drawQr(true),350); };
+let deb; const live=()=>{ $('savedNote').textContent=CLOUD&&session ? t('cUnsaved') : ''; clearTimeout(deb); deb=setTimeout(()=>drawQr(true),350); };
 $('medForm').addEventListener('input',live); $('medForm').addEventListener('change',live);
 $('qrSize').addEventListener('input',()=>drawQr(false));
 $('medForm').addEventListener('submit',e=>{
   e.preventDefault(); if(!session||!users[session]) return;
+  if(CLOUD){ cloudSave(); return; }
   users[session].card=readCard(); const ok=store.set('hn_users',users);
   $('savedNote').textContent=t(ok?'saved':'savedFail'); drawQr(true);
   if(ok) burstFrom($('qrFrame'));
@@ -2857,7 +2952,8 @@ $('regName').addEventListener('input',apSync);
 
 function render(fresh){
   const u=session&&users[session]; if(fresh) updatePlate();
-  $('authView').hidden=!!u; $('workspace').hidden=!u; $('authPreview').hidden=!!u; if(!u) apSync();
+  $('authView').hidden=!!u; $('workspace').hidden=!u;
+  if(CLOUD){ $('tabs').hidden=true; $('regForm').hidden=true; $('loginForm').hidden=true; $('otpForm').hidden=false; $('cloudCtl').hidden=!u; } $('authPreview').hidden=!!u; if(!u) apSync();
   $('headerCta').textContent=t(u?'ctaMine':'ctaCreate');
   $('accountTitle').textContent=t(u?'accUserH':'accGuestH');
   $('accountLead').textContent=t(u?'accUserP':'accGuestP');
@@ -3441,7 +3537,7 @@ if(fine && !reduced){
 })();
 
 /* ---------- card view routing ---------- */
-let viewing=null;
+let viewing=null, viewingCloud=false;
 function fillCardView(){
   if(!viewing) return;
   const [ver,lng,name,birth,blood,allergy,meds,cond,phone,sample,allergies]=viewing;
@@ -3458,7 +3554,7 @@ function fillCardView(){
   const num=(phone.match(/\+?\d[\d\s()‑-]{5,}\d/)||[''])[0].replace(/[^\d+]/g,'');
   $('cvCall').hidden=!num; if(num) $('cvCall').href='tel:'+num;
   $('cvSms').hidden=!num;
-  $('cvEdit').hidden = sample==='1'; $('cvEditNote').hidden = sample==='1';
+  $('cvEdit').hidden = sample==='1' || viewingCloud; $('cvEditNote').hidden = sample==='1' || viewingCloud;
   fillHelp();
 }
 /* first aid inside the scanned card: pick instructions from the diagnosis, a timer, and an SMS with the location */
@@ -3530,11 +3626,13 @@ function applyImport(){
   $('importNote').hidden=true;
   const cur=u.card||{}, has=Object.keys(F).some(k=>k!=='name' && cur[k]);
   if(has && !confirm(t('importAsk').replace('{name}',c.name||t('cvNoName')))){ setImport(null); return; }
-  c.frame=cur.frame; u.card=c; store.set('hn_users',users); setImport(null);
+  c.frame=cur.frame; u.card=c; if(!CLOUD) store.set('hn_users',users); setImport(null);
   fillCard(c); lastText=''; drawQr(true); toast(t('importDone'));
+  if(CLOUD) $('savedNote').textContent=t('cUnsaved');
 }
 async function route(){
-  const m=/^#card-([0-9a-z]+)$/.exec(location.hash);
+  const m=/^#card-([0-9a-z]+)$/.exec(location.hash), mc=CLOUD_ID_RX.exec(location.hash);
+  if(mc){ return routeCloud(mc[1]); }
   if(!m){
     const was=document.body.classList.contains('card-mode');
     document.body.classList.remove('card-mode'); $('cardView').hidden=true; viewing=null;
@@ -3544,7 +3642,7 @@ async function route(){
     if((PAGE_OF[id]||'home')==='account') applyImport();
     return;
   }
-  document.body.classList.add('card-mode'); $('cardView').hidden=false; jump(0,false);
+  document.body.classList.add('card-mode'); $('cardView').hidden=false; jump(0,false); viewingCloud=false; cvErrText(''); $('cvLoading').hidden=true;
   try{
     viewing=await decodeCard(m[1]);
     while(viewing.length<11) viewing.push('');
@@ -3712,7 +3810,7 @@ function afterSwap(pg,el){
 document.addEventListener('click',e=>{
   const a=e.target.closest && e.target.closest('a[href^="#"]');
   if(!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || a.classList.contains('skip')) return;
-  const h=a.getAttribute('href'); if(h==='#' || /^#card-/.test(h)) return;
+  const h=a.getAttribute('href'); if(h==='#' || /^#c(ard)?-/.test(h)) return;
   e.preventDefault(); if(location.hash!==h) history.pushState(null,'',h); route();
 });
 
@@ -3775,9 +3873,134 @@ if(G && ST && !reduced){
 const _apply6=applyLang; applyLang=function(a){ _apply6(a); fitTitle(); navPillSync(); if(a && ST) ST.refresh(); };
 /*V6JS-END*/
 
+/* ================= Supabase: permanent bracelet codes, sign-in by e-mail code ================= */
+function cvErrText(kind){   // '' = broken link (default text), 'gone' = no such card, 'net' = no connection
+  $('cvErrH').dataset.i = kind==='net' ? 'cvNetH' : kind==='gone' ? 'cvGoneH' : 'cvErrH';
+  $('cvErrP').dataset.i = kind==='net' ? 'cvNetP' : kind==='gone' ? 'cvGoneP' : 'cvErrP';
+  $('cvErrH').textContent=t($('cvErrH').dataset.i); $('cvErrP').textContent=t($('cvErrP').dataset.i);
+}
+// a public card (what the QR shows) as the field array the card view already understands
+const cloudToFields = p => ['1',p.lang||'',p.name||'',p.birth||'',p.blood||'',p.allergy||'',p.meds||'',p.cond||'',p.phone||'','',p.allergies||''];
+let cloudReq=0;
+async function routeCloud(id){
+  const seq=++cloudReq;
+  document.body.classList.add('card-mode'); $('cardView').hidden=false; jump(0,false);
+  viewingCloud=true; $('ecard').hidden=true; $('cvError').hidden=true; $('cvLoading').hidden=false;
+  let data=null, kind='';
+  if(!CLOUD) kind='gone';
+  else try{
+    const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(),12000);
+    const r=await fetch(SB_URL.replace(/\/+$/,'')+'/rest/v1/rpc/get_card',{method:'POST',signal:ctl.signal,
+      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({card_id:id})});
+    clearTimeout(tm);
+    if(!r.ok) throw new Error('http '+r.status);
+    data=await r.json(); if(!data || typeof data!=='object') kind='gone';
+  }catch(e){ kind='net'; }
+  if(seq!==cloudReq || !CLOUD_ID_RX.test(location.hash)) return;
+  $('cvLoading').hidden=true;
+  if(kind){ viewing=null; cvErrText(kind); $('cvError').hidden=false; return; }
+  viewing=cloudToFields(data); $('ecard').hidden=false;
+  let userLang=null; try{ userLang=localStorage.getItem('hn_lang'); }catch(e){}
+  if(!userLang && T[viewing[1]] && viewing[1]!==lang){ lang=viewing[1]; applyLang(false); }
+  fillCardView();
+  const e=$('ecard'); e.style.animation='none'; void e.offsetWidth; e.style.animation='';
+}
+
+const cloud={sb:null,user:null,id:'',busy:false,email:''};
+function loadSdk(){
+  if(window.supabase && window.supabase.createClient) return Promise.resolve();
+  return new Promise((ok,fail)=>{ const sc=document.createElement('script');
+    sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';
+    sc.onload=ok; sc.onerror=fail; document.head.appendChild(sc); });
+}
+function cloudBusy(btn,on){ cloud.busy=on; if(btn){ btn.disabled=on; btn.setAttribute('aria-busy',String(on)); } }
+// the whole form stays private; only the fields ticked in "what to show" go into the public part
+function cloudPublic(c){ const p={lang}; for(const k of Object.keys(F)) if(c.show.includes(k) && c[k]) p[k]=c[k].replace(/\s+/g,' '); return p; }
+async function cloudSignedIn(user){
+  cloud.user=user;
+  let {data,error}=await cloud.sb.from('cards').select('id,data').maybeSingle();
+  if(!error && !data){   // first sign-in: create the card and its permanent code
+    ({data,error}=await cloud.sb.from('cards').insert({data:{},public:{}}).select('id,data').single());
+    if(error) ({data,error}=await cloud.sb.from('cards').select('id,data').maybeSingle());   // created in another tab meanwhile
+  }
+  if(error || !data){ toast(t('cNetErr')); return; }
+  cloud.id=data.id;
+  let card=data.data && Object.keys(data.data).length ? data.data : null, moved=false;
+  if(!card){   // carry over a card made earlier with the old browser-only account
+    const lu=store.get('hn_users')||{}, ls=store.get('hn_session'), old=ls&&lu[ls];
+    if(old && old.card && Object.keys(F).some(k=>old.card[k])){ card=old.card; moved=true; }
+  }
+  const name=(card&&card.name) || (user.email||'').split('@')[0];
+  users={cloud:{name,card:card||{name:''}}}; session='cloud';
+  render(true);
+  if(moved){ $('savedNote').textContent=t('cUnsaved'); toast(t('cMoved')); }
+}
+async function cloudSave(){
+  if(cloud.busy) return; const btn=$('medForm').querySelector('button[type=submit]'); cloudBusy(btn,true);
+  const c=readCard();
+  const {error}=await cloud.sb.from('cards').update({data:c,public:cloudPublic(c)}).eq('id',cloud.id);
+  cloudBusy(btn,false);
+  if(error){ $('savedNote').textContent=t('cNetErr'); return; }
+  users.cloud.card=c; if(c.name) users.cloud.name=c.name;
+  $('savedNote').textContent=t('cSaved'); drawQr(false);
+}
+async function cloudLogout(){
+  try{ await cloud.sb.auth.signOut(); }catch(e){}
+  cloud.user=null; cloud.id=''; users={}; session=null; render(true); toast(t('tLogout'));
+}
+function otpStep(code){
+  $('otpCodeField').hidden=!code; $('otpAgain').hidden=!code; $('otpEmail').readOnly=code;
+  $('otpSubmit').dataset.i=code?'otpLogin':'otpSend'; $('otpSubmit').textContent=t($('otpSubmit').dataset.i);
+  if(code){ $('otpSentTo').textContent=t('otpSent').replace('{email}',cloud.email); $('otpCode').value=''; $('otpCode').focus(); }
+}
+rules.otpEmail=v=>emailOk(v)?'':'eEmail';
+rules.otpCode=v=>/^\d{6,10}$/.test(v.trim())?'':'otpBad';
+async function cloudInit(){
+  ['otpEmail','otpCode'].forEach(id=>{ const el=$(id);
+    el.addEventListener('blur',()=>{ if(el.value) setErr(id,rules[id](el.value)); });
+    el.addEventListener('input',()=>{ if($(id+'Err').dataset.k && !rules[id](el.value)) setErr(id,''); }); });
+  $('otpForm').addEventListener('submit',async e=>{
+    e.preventDefault(); if(cloud.busy || !cloud.sb) return;
+    const btn=$('otpSubmit'), sending=$('otpCodeField').hidden;
+    if(sending){
+      if(!validate(['otpEmail'])) return;
+      cloud.email=$('otpEmail').value.trim().toLowerCase(); cloudBusy(btn,true);
+      const {error}=await cloud.sb.auth.signInWithOtp({email:cloud.email,options:{shouldCreateUser:true}});
+      cloudBusy(btn,false);
+      if(error){ setErr('otpEmail', error.status===429 ? 'otpWait' : 'cNetErr'); return; }
+      otpStep(true);
+    } else {
+      if(!validate(['otpCode'])) return;
+      cloudBusy(btn,true);
+      const {data,error}=await cloud.sb.auth.verifyOtp({email:cloud.email,token:$('otpCode').value.trim(),type:'email'});
+      cloudBusy(btn,false);
+      if(error || !data.user){ setErr('otpCode', error && error.status===429 ? 'otpWait' : 'otpBad'); return; }
+      otpStep(false); $('otpEmail').value=''; await cloudSignedIn(data.user); toast(t('tLogin'));
+    }
+  });
+  $('otpAgain').addEventListener('click',()=>{ otpStep(false); setErr('otpCode',''); $('otpEmail').focus(); });
+  $('rotateBtn').addEventListener('click',async()=>{
+    if(cloud.busy || !confirm(t('rotateAsk'))) return; cloudBusy($('rotateBtn'),true);
+    const {data,error}=await cloud.sb.rpc('rotate_card_id'); cloudBusy($('rotateBtn'),false);
+    if(error || !data){ toast(t('cNetErr')); return; }
+    cloud.id=data; lastText=''; drawQr(true); toast(t('rotateDone'));
+  });
+  $('wipeBtn').addEventListener('click',async()=>{
+    if(cloud.busy || !confirm(t('wipeAsk'))) return; cloudBusy($('wipeBtn'),true);
+    const {error}=await cloud.sb.from('cards').delete().eq('id',cloud.id); cloudBusy($('wipeBtn'),false);
+    if(error){ toast(t('cNetErr')); return; }
+    await cloudLogout(); toast(t('wipeDone'));
+  });
+  try{ await loadSdk(); }catch(e){ $('otpEmailErr').textContent=t('cNetErr'); return; }
+  cloud.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const {data}=await cloud.sb.auth.getSession();
+  if(data && data.session && data.session.user) await cloudSignedIn(data.session.user);
+}
+
 render(true);
 applyLang(false);
 route();
+if(CLOUD && !/^#c(ard)?-/.test(location.hash)) cloudInit();
 })();
 }
 (window.__libs||Promise.resolve()).then(__boot);
