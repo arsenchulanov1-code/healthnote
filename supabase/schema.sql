@@ -25,8 +25,10 @@ create policy "cards: owner inserts" on public.cards for insert to authenticated
 create policy "cards: owner updates" on public.cards for update to authenticated using (owner = (select auth.uid())) with check (owner = (select auth.uid()));
 create policy "cards: owner deletes" on public.cards for delete to authenticated using (owner = (select auth.uid()));
 
--- Номер карты задаёт сервер, владелец его поменять не может.
-revoke update on public.cards from anon, authenticated;
+-- Права на таблицу: гости не имеют доступа, вошедший пользователь может читать, создавать и удалять (правила выше оставляют ему только свою карту).
+-- Номер карты задаёт сервер, владелец его поменять не может: менять разрешено только содержимое.
+revoke all on public.cards from anon, authenticated;
+grant select, insert, delete on public.cards to authenticated;
 grant update (card, public, updated_at) on public.cards to authenticated;
 
 -- Тот, кто сканирует QR-код, получает только разрешённые поля одной карты по её номеру.
