@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>HealthNote — политика конфиденциальности</title>
+<meta name="description" content="Какие данные собирает HealthNote, где они хранятся, кто их видит и как их удалить.">
+<meta name="theme-color" content="#05070D">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/privacy.css">
+</head>
+<body>
+<header class="pv-head">
+  <a class="pv-logo" href="./"><img src="icons/icon.svg" width="32" height="32" alt=""> <span><b>Health</b>Note</span></a>
+  <div class="pv-lang" role="group" aria-label="Язык / Тіл / Language">
+    <button type="button" data-lang="kk" lang="kk" aria-pressed="false">ҚАЗ</button>
+    <button type="button" data-lang="ru" lang="ru" aria-pressed="true">РУС</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="false">ENG</button>
+  </div>
+</header>
+
+<main>
+<!--
+  ВЛАДЕЛЬЦУ САЙТА: перед публикацией впишите в раздел «Кто обрабатывает данные» (на всех трёх языках)
+  своё имя или название организации и адрес для обращений, и покажите текст юристу.
+  Закон РК «О персональных данных и их защите» требует хранить базы с персональными данными граждан РК
+  на территории Казахстана: сервер Supabase во Франкфурте этому требованию не отвечает (см. README).
+-->
+<article lang="ru" data-lang="ru">
+  <h1>Политика конфиденциальности</h1>
+  <p class="pv-date">Редакция от 10 декабря 2026 года</p>
+  <p>HealthNote хранит медицинскую карточку, которая открывается по QR‑коду на браслете. Сведения о здоровье — особо чувствительные данные, поэтому здесь коротко и прямо написано, что мы собираем, где это лежит, кто это видит и как всё удалить.</p>
+
+  <h2>Кто обрабатывает данные</h2>
+  <p>Сайт HealthNote и его владелец. По вопросам о ваших данных пишите через <a href="https://github.com/arsenchulanov1-code/healthnote/issues">страницу проекта</a>.</p>
+
+  <h2>Что мы собираем</h2>
+  <ul>
+    <li><b>Аккаунт:</b> имя, адрес почты и пароль. Пароль хранится только в виде хеша, его не видит никто, включая нас.</li>
+    <li><b>Медкарта:</b> то, что вы сами вписали: имя, дата рождения, группа крови, диагноз, что делать при приступе, аллергии, лекарства, телефон близкого человека. А ещё какие из этих полей показывать по QR‑коду.</li>
+    <li><b>Согласие:</b> дата, когда вы его дали, и редакция этой политики.</li>
+    <li><b>Настройки на устройстве:</b> язык, тема, анимация, выбранная страна для номера скорой. Они хранятся только в браузере.</li>
+  </ul>
+  <p>Мы не используем аналитику, рекламу и трекеры. Шрифты и библиотеки загружаются с этого же сайта, а не со сторонних серверов.</p>
+
+  <h2>Зачем</h2>
+  <p>Чтобы человек рядом с вами, отсканировав QR‑код, быстро увидел, как помочь и кому позвонить. И чтобы вы могли войти в аккаунт и изменить карточку с любого устройства.</p>
+
+  <h2>Где хранятся данные</h2>
+  <ul>
+    <li><b>С аккаунтом на сервере</b> аккаунт и медкарта хранятся в базе Supabase (дата‑центр во Франкфурте, Германия). Связь с сервером идёт по HTTPS.</li>
+    <li><b>Без сервера</b> аккаунт хранится только в вашем браузере, а данные карточки записаны прямо в QR‑коде.</li>
+    <li>Сайт размещён на GitHub Pages. Как любой хостинг, он видит IP‑адрес и браузер посетителя.</li>
+  </ul>
+
+  <h2>Кто видит карточку</h2>
+  <ul>
+    <li>Полностью — только вы, после входа в аккаунт.</li>
+    <li>По QR‑коду — любой, кто его отсканирует, но только поля, которые вы отметили в разделе «Что показать в QR‑коде».</li>
+    <li>Список всех карточек получить нельзя: карточка открывается только по своему номеру из QR‑кода.</li>
+    <li>Телефон, на котором открыли карточку по QR‑коду, хранит её копию до 30 дней (не больше пяти карточек), чтобы она открылась и без интернета.</li>
+  </ul>
+  <p><b>Важно про старые коды.</b> В коде вида <code>…#card‑…</code> все данные записаны в самой ссылке. Такую ссылку нельзя отозвать: она показывает то, что в неё записано, пока существует. Коды с аккаунтом на сервере (<code>…#c‑…</code>) хранят только номер карточки.</p>
+
+  <h2>Сколько хранятся данные</h2>
+  <p>Пока у вас есть аккаунт. Кнопка «Удалить аккаунт» стирает аккаунт и медкарту сразу и навсегда.</p>
+
+  <h2>Ваши права</h2>
+  <ul>
+    <li><b>Посмотреть и скачать</b> всё, что о вас хранится: «Данные и аккаунт» → «Скачать мои данные».</li>
+    <li><b>Исправить</b> — измените карточку и нажмите «Сохранить медкарту».</li>
+    <li><b>Скрыть</b> отдельные поля от тех, кто сканирует код.</li>
+    <li><b>Сменить QR‑код</b>, если браслет потерялся: старый код перестанет открывать карточку.</li>
+    <li><b>Отозвать согласие и удалить данные</b> — «Удалить аккаунт».</li>
+  </ul>
+
+  <h2>Ограничения</h2>
+  <p>Карточку заполняет её владелец. Она не заменяет медицинские документы, а советы по первой помощи не заменяют обучение и звонок в скорую.</p>
+
+  <h2>Изменения</h2>
+  <p>Если политика изменится, здесь появится новая редакция с датой. О существенных изменениях мы попросим согласие заново.</p>
+  <p><a href="./">← На главную</a></p>
+</article>
+
+<article lang="kk" data-lang="kk" hidden>
+  <h1>Құпиялылық саясаты</h1>
+  <p class="pv-date">2026 жылғы 10 желтоқсандағы редакция</p>
+  <p>HealthNote білезіктегі QR‑код арқылы ашылатын медициналық карточканы сақтайды. Денсаулық туралы мәліметтер — аса сезімтал деректер, сондықтан мұнда не жинайтынымыз, қайда сақталатыны, оны кім көретіні және бәрін қалай өшіруге болатыны қысқа әрі тура жазылған.</p>
+
+  <h2>Деректерді кім өңдейді</h2>
+  <p>HealthNote сайты және оның иесі. Деректеріңіз туралы сұрақтарды <a href="https://github.com/arsenchulanov1-code/healthnote/issues">жоба беті</a> арқылы жазыңыз.</p>
+
+  <h2>Не жинаймыз</h2>
+  <ul>
+    <li><b>Аккаунт:</b> аты, пошта мекенжайы және құпиясөз. Құпиясөз тек хеш түрінде сақталады, оны ешкім, соның ішінде біз де көрмейміз.</li>
+    <li><b>Медкарта:</b> өзіңіз енгізген мәліметтер: аты, туған күні, қан тобы, диагноз, ұстама кезінде не істеу керек, аллергия, дәрілер, жақын адамның телефоны. Сондай‑ақ QR‑код арқылы қай өрістерді көрсету керегі.</li>
+    <li><b>Келісім:</b> оны берген күн және осы саясаттың редакциясы.</li>
+    <li><b>Құрылғыдағы баптаулар:</b> тіл, тақырып, анимация, жедел жәрдем нөміріне таңдалған ел. Олар тек браузерде сақталады.</li>
+  </ul>
+  <p>Біз аналитика, жарнама және трекерлер қолданбаймыз. Қаріптер мен кітапханалар бөгде серверлерден емес, осы сайттың өзінен жүктеледі.</p>
+
+  <h2>Не үшін</h2>
+  <p>Қасыңыздағы адам QR‑кодты сканерлеп, қалай көмектесу керегін және кімге қоңырау шалу керегін тез көруі үшін. Әрі сіз кез келген құрылғыдан аккаунтқа кіріп, карточканы өзгерте алуыңыз үшін.</p>
+
+  <h2>Деректер қайда сақталады</h2>
+  <ul>
+    <li><b>Сервердегі аккаунтпен</b> аккаунт пен медкарта Supabase дерекқорында сақталады (Франкфурттағы дата‑орталық, Германия). Сервермен байланыс HTTPS арқылы жүреді.</li>
+    <li><b>Серверсіз</b> аккаунт тек браузеріңізде сақталады, ал карточка деректері тікелей QR‑кодқа жазылады.</li>
+    <li>Сайт GitHub Pages‑те орналасқан. Кез келген хостинг сияқты, ол келушінің IP‑мекенжайы мен браузерін көреді.</li>
+  </ul>
+
+  <h2>Карточканы кім көреді</h2>
+  <ul>
+    <li>Толығымен — аккаунтқа кіргеннен кейін тек сіз.</li>
+    <li>QR‑код арқылы — оны сканерлеген кез келген адам, бірақ тек «QR‑кодта не көрсетілсін» бөлімінде белгілеген өрістерді ғана.</li>
+    <li>Барлық карточкалардың тізімін алу мүмкін емес: карточка QR‑кодтағы өз нөмірі арқылы ғана ашылады.</li>
+    <li>Карточка QR‑код арқылы ашылған телефон интернетсіз де ашылуы үшін оның көшірмесін 30 күнге дейін сақтайды (бес карточкадан көп емес).</li>
+  </ul>
+  <p><b>Ескі кодтар туралы маңызды.</b> <code>…#card‑…</code> түріндегі кодта барлық деректер сілтеменің өзіне жазылған. Мұндай сілтемені кері қайтару мүмкін емес: ол бар болғанша ішіне жазылғанды көрсетеді. Сервердегі аккаунтпен жасалған кодтар (<code>…#c‑…</code>) тек карточка нөмірін сақтайды.</p>
+
+  <h2>Деректер қанша уақыт сақталады</h2>
+  <p>Аккаунтыңыз бар болғанша. «Аккаунтты өшіру» батырмасы аккаунт пен медкартаны бірден әрі біржола өшіреді.</p>
+
+  <h2>Сіздің құқықтарыңыз</h2>
+  <ul>
+    <li><b>Көру және жүктеп алу</b> — сіз туралы сақталғанның бәрі: «Деректер және аккаунт» → «Деректерімді жүктеп алу».</li>
+    <li><b>Түзету</b> — карточканы өзгертіп, «Медкартаны сақтау» батырмасын басыңыз.</li>
+    <li><b>Жасыру</b> — жекелеген өрістерді кодты сканерлейтіндерден жасырыңыз.</li>
+    <li><b>QR‑кодты ауыстыру</b> — білезік жоғалса, ескі код карточканы ашпайтын болады.</li>
+    <li><b>Келісімді кері қайтарып, деректерді өшіру</b> — «Аккаунтты өшіру».</li>
+  </ul>
+
+  <h2>Шектеулер</h2>
+  <p>Карточканы оның иесі толтырады. Ол медициналық құжаттарды алмастырмайды, ал алғашқы көмек кеңестері оқытуды және жедел жәрдемге қоңырауды алмастырмайды.</p>
+
+  <h2>Өзгерістер</h2>
+  <p>Саясат өзгерсе, мұнда күні көрсетілген жаңа редакция пайда болады. Елеулі өзгерістер болса, келісімді қайта сұраймыз.</p>
+  <p><a href="./">← Басты бетке</a></p>
+</article>
+
+<article lang="en" data-lang="en" hidden>
+  <h1>Privacy policy</h1>
+  <p class="pv-date">Version of 10 December 2026</p>
+  <p>HealthNote stores a medical card that opens from the QR code on a bracelet. Health details are especially sensitive, so this page says plainly what we collect, where it is kept, who sees it and how to delete it all.</p>
+
+  <h2>Who processes the data</h2>
+  <p>The HealthNote site and its owner. For questions about your data, write through the <a href="https://github.com/arsenchulanov1-code/healthnote/issues">project page</a>.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li><b>Account:</b> name, email address and password. The password is stored only as a hash: nobody can see it, us included.</li>
+    <li><b>Medical card:</b> what you entered yourself: name, date of birth, blood type, diagnosis, what to do during an attack, allergies, medication, a close person's phone number. Also which of these fields the QR code shows.</li>
+    <li><b>Consent:</b> the date you gave it and the version of this policy.</li>
+    <li><b>Settings on your device:</b> language, theme, animation, the country chosen for the ambulance number. They stay in your browser.</li>
+  </ul>
+  <p>We use no analytics, ads or trackers. Fonts and libraries load from this site, not from third‑party servers.</p>
+
+  <h2>Why</h2>
+  <p>So that a person next to you who scans the QR code quickly sees how to help and whom to call. And so that you can sign in and edit the card from any device.</p>
+
+  <h2>Where the data is kept</h2>
+  <ul>
+    <li><b>With an account on the server,</b> the account and the card are stored in a Supabase database (data centre in Frankfurt, Germany). The connection to the server uses HTTPS.</li>
+    <li><b>Without the server,</b> the account stays in your browser only, and the card details are written into the QR code itself.</li>
+    <li>The site is hosted on GitHub Pages. Like any host, it sees a visitor's IP address and browser.</li>
+  </ul>
+
+  <h2>Who sees the card</h2>
+  <ul>
+    <li>All of it: only you, once signed in.</li>
+    <li>Through the QR code: anyone who scans it, but only the fields you ticked under “Show in the QR code”.</li>
+    <li>Nobody can list all cards: a card opens only by its own number from the QR code.</li>
+    <li>A phone that opened a card from a QR code keeps a copy for up to 30 days (five cards at most), so that it also opens without internet.</li>
+  </ul>
+  <p><b>Important about older codes.</b> A code of the form <code>…#card‑…</code> carries all the details in the link itself. Such a link can't be revoked: it shows what is written in it for as long as it exists. Codes made with a server account (<code>…#c‑…</code>) hold only the card number.</p>
+
+  <h2>How long the data is kept</h2>
+  <p>As long as you have an account. The “Delete account” button erases the account and the card at once and for good.</p>
+
+  <h2>Your rights</h2>
+  <ul>
+    <li><b>See and download</b> everything stored about you: “Data and account” → “Download my data”.</li>
+    <li><b>Correct</b> it: edit the card and press “Save card”.</li>
+    <li><b>Hide</b> single fields from people who scan the code.</li>
+    <li><b>Change the QR code</b> if the bracelet is lost: the old code stops opening the card.</li>
+    <li><b>Withdraw consent and delete the data:</b> “Delete account”.</li>
+  </ul>
+
+  <h2>Limits</h2>
+  <p>The card is filled in by its owner. It doesn't replace medical documents, and the first aid advice doesn't replace training or a call to an ambulance.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, a new dated version appears here. For significant changes we will ask for consent again.</p>
+  <p><a href="./">← Home</a></p>
+</article>
+</main>
+<script src="js/privacy.js"></script>
+</body>
+</html>

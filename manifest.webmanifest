@@ -1,0 +1,17 @@
+{
+  "name": "HealthNote — медицинский браслет с QR‑кодом",
+  "short_name": "HealthNote",
+  "description": "Медкарта с QR‑кодом: диагноз, первая помощь и номер близкого открываются камерой телефона.",
+  "lang": "ru",
+  "start_url": "./#account",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#05070D",
+  "theme_color": "#05070D",
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
