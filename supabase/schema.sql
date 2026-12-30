@@ -45,3 +45,46 @@ $$;
 
 revoke all on function public.get_card(text) from public;
 grant execute on function public.get_card(text) to anon, authenticated;
+
+-- Сменить QR-код: карточке выдаётся новый номер, старый код (на браслете, на распечатках) перестаёт её открывать.
+-- Менять номер напрямую владелец не может (см. права выше), только через эту функцию и только у своей карты.
+create or replace function public.regenerate_card_id()
+returns text
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  new_id text := substr(replace(gen_random_uuid()::text, '-', ''), 1, 12);
+begin
+  if auth.uid() is null then
+    raise exception 'not signed in' using errcode = '42501';
+  end if;
+  update public.cards set id = new_id, updated_at = now() where owner = auth.uid();
+  if not found then
+    raise exception 'no card' using errcode = 'P0002';
+  end if;
+  return new_id;
+end;
+$$;
+
+revoke all on function public.regenerate_card_id() from public, anon;
+grant execute on function public.regenerate_card_id() to authenticated;
+
+-- Удалить аккаунт: пользователь удаляет себя сам, медкарта удаляется вместе с ним (on delete cascade).
+create or replace function public.delete_my_account()
+returns void
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+  if auth.uid() is null then
+    raise exception 'not signed in' using errcode = '42501';
+  end if;
+  delete from auth.users where id = auth.uid();
+end;
+$$;
+
+revoke all on function public.delete_my_account() from public, anon;
+grant execute on function public.delete_my_account() to authenticated;

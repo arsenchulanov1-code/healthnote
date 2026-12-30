@@ -13,7 +13,43 @@ const store = {
   has(k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }
 };
 let lang = store.get('hn_lang') || 'ru'; if (!T[lang]) lang = 'ru';
-const t = k => T[lang][k] ?? T.ru[k] ?? k;
+
+/* ---------- номер скорой ---------- */
+/* Тексты написаны с номером 103 (Казахстан). t() подставляет номер страны, в которой находится телефон: [скорая, общий экстренный].
+   ZZ: страны нет в списке, показываем 112, его мобильная сеть почти везде переводит местным службам. */
+const SOS = { KZ: ['103', '112'], RU: ['103', '112'], KG: ['103', '112'], UZ: ['103', '112'], TJ: ['103', '112'], TM: ['003', '112'], BY: ['103', '112'], UA: ['103', '112'],
+  AZ: ['103', '112'], AM: ['103', '112'], GE: ['112'], TR: ['112'], MN: ['103', '105'], CN: ['120'], KR: ['119'], JP: ['119'], IN: ['108', '112'], AE: ['998', '999'],
+  DE: ['112'], FR: ['15', '112'], IT: ['118', '112'], ES: ['112'], PL: ['999', '112'], GB: ['999', '112'], US: ['911'], CA: ['911'], ZZ: ['112'] };
+const TZ = {
+  KZ: 'Almaty Qostanay Aqtobe Aqtau Atyrau Oral Qyzylorda', KG: 'Bishkek', UZ: 'Tashkent Samarkand', TJ: 'Dushanbe', TM: 'Ashgabat', BY: 'Minsk', UA: 'Kyiv Kiev', AZ: 'Baku', AM: 'Yerevan',
+  GE: 'Tbilisi', TR: 'Istanbul', MN: 'Ulaanbaatar Hovd Choibalsan', CN: 'Shanghai Urumqi', KR: 'Seoul', JP: 'Tokyo', IN: 'Kolkata Calcutta', AE: 'Dubai', DE: 'Berlin Busingen', FR: 'Paris', IT: 'Rome', ES: 'Madrid', PL: 'Warsaw', GB: 'London',
+  RU: 'Moscow Kaliningrad Samara Volgograd Saratov Ulyanovsk Astrakhan Kirov Yekaterinburg Omsk Novosibirsk Barnaul Tomsk Novokuznetsk Krasnoyarsk Irkutsk Chita Yakutsk Khandyga Vladivostok Ust-Nera Magadan Sakhalin Srednekolymsk Kamchatka Anadyr',
+  US: 'New_York Chicago Denver Los_Angeles Phoenix Detroit Boise Anchorage Juneau Sitka Nome Adak Honolulu Indiana Kentucky North_Dakota Menominee Metlakatla Yakutat Indianapolis Louisville',
+  CA: 'Toronto Vancouver Edmonton Winnipeg Halifax Regina St_Johns Moncton Glace_Bay Goose_Bay Iqaluit Whitehorse Yellowknife'
+};
+function guessCountry() {
+  const saved = store.get('hn_country'); if (saved && SOS[saved]) return saved;
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  const [area, city] = tz.split('/');
+  if (!city || area === 'Etc') return 'KZ';   // часовой пояс неизвестен
+  return Object.keys(TZ).find(c => TZ[c].split(' ').includes(city)) || 'ZZ';
+}
+let country = guessCountry();
+/* в казахском окончание зависит от последнего слова числа: 103‑ке, 112‑ге, 999‑ға */
+const KK_DAT = { '103': 'ке', '003': 'ке', '15': 'ке', '999': 'ға', '120': 'ға', '119': 'ға' };
+function withSos(v) {
+  const n = SOS[country][0]; if (n === '103' || typeof v !== 'string') return v;
+  return v.replace(/(?<!\d)103(?!\d)(‑ке)?/g, (m, end) => end ? n + '‑' + (KK_DAT[n] || 'ге') : n);
+}
+const t = k => withSos(T[lang][k] ?? T.ru[k] ?? k);
+function applySos() {
+  const n = SOS[country][0], sel = $('cvCountry');
+  document.querySelectorAll('.sos').forEach(a => { a.href = 'tel:' + n; (a.querySelector('b') || a).textContent = n; });
+  let names = null; try { names = new Intl.DisplayNames([lang], { type: 'region' }); } catch (e) {}
+  const label = c => (c === 'ZZ' ? t('cvCountryOther') : (names && names.of(c)) || c) + ': ' + SOS[c].join(', ');
+  const codes = Object.keys(SOS).sort((a, b) => a === 'ZZ' ? 1 : b === 'ZZ' ? -1 : label(a).localeCompare(label(b), lang));
+  sel.replaceChildren(...codes.map(c => new Option(label(c), c, c === country, c === country)));
+}
 
 /* аккаунты: на сервере HealthNote (Supabase), если он указан в HN_CLOUD, иначе только в этом браузере */
 const CLOUD = (window.HN_CLOUD && HN_CLOUD.url && HN_CLOUD.key) ? { url: HN_CLOUD.url.replace(/\/+$/, ''), key: HN_CLOUD.key } : null;
@@ -76,7 +112,7 @@ $('presets').addEventListener('click', e => { const b = e.target.closest('.chip'
 
 /* ---------- язык ---------- */
 function applyLang() {
-  root.lang = lang; document.title = t('pageTitle');
+  root.lang = lang; document.title = t('pageTitle'); applySos();
   const put = (el, v) => { if (el.textContent !== v) el.textContent = v; };
   document.querySelectorAll('[data-i]').forEach(el => put(el, t(el.dataset.i)));
   document.querySelectorAll('[data-i-ph]').forEach(el => { el.placeholder = t(el.dataset.iPh); });
@@ -126,14 +162,23 @@ function showTab(login) {
 $('tabReg').onclick = () => showTab(false); $('tabLogin').onclick = () => showTab(true);
 $('tabs').addEventListener('keydown', e => { if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; const login = !$('loginForm').hidden; showTab(!login); $(login ? 'tabReg' : 'tabLogin').focus(); });
 
+/* Дата редакции privacy.html. Сохраняется вместе с согласием; меняйте её вместе с текстом политики. */
+const PRIVACY_VERSION = '2026-12-30';
+function consentOk() {
+  const box = $('regConsent'), e = $('regConsentErr'), key = box.checked ? '' : 'eConsent';
+  e.dataset.k = key; e.textContent = key ? t(key) : ''; box.setAttribute('aria-invalid', String(!!key));
+  return box.checked;
+}
+$('regConsent').addEventListener('change', () => { if ($('regConsentErr').dataset.k) consentOk(); });
 $('regForm').addEventListener('submit', async e => {
   e.preventDefault();
-  if (!validate(['regName', 'regEmail', 'regPass'])) return;
+  const fields = validate(['regName', 'regEmail', 'regPass']), agreed = consentOk();
+  if (!fields || !agreed) { if (fields) $('regConsent').focus(); return; }
   if (CLOUD) { cloudRegister(); return; }
   const email = $('regEmail').value.trim().toLowerCase();
   if (users[email]) { setErr('regEmail', 'eExists'); $('regEmail').focus(); return; }
   const name = $('regName').value.trim();
-  users[email] = { name, pass: await hash($('regPass').value), card: { name } };
+  users[email] = { name, pass: await hash($('regPass').value), card: { name }, consentAt: new Date().toISOString(), privacy: PRIVACY_VERSION };
   store.set('hn_users', users); session = email; store.set('hn_session', session);
   $('regForm').reset(); updateMeter(); render(true); toast(t('tCreated'));
 });
@@ -188,7 +233,7 @@ async function cloudLoad(user) {
     const r = await sb.from('cards').insert({ card, public: cardFields(card) }).select('id,card').single();
     if (r.error) throw r.error; data = r.data;
   }
-  users = { [user.email]: { name, card: data.card || { name }, cardId: data.id } }; session = user.email;
+  users = { [user.email]: { name, card: data.card || { name }, cardId: data.id, consentAt: (user.user_metadata && user.user_metadata.consent_at) || null } }; session = user.email;
 }
 async function onAuth(ev, s) {
   if (ev === 'PASSWORD_RECOVERY') {
@@ -217,7 +262,7 @@ function authErr(error) {
 async function busy(form, work) { const b = form.querySelector('button[type=submit]'); b.disabled = true; try { return await work(); } catch (err) { return { error: err }; } finally { b.disabled = false; } }
 async function cloudRegister() {
   const email = $('regEmail').value.trim().toLowerCase(), name = $('regName').value.trim(), password = $('regPass').value;
-  const res = await busy($('regForm'), async () => { if (!await cloudStart()) throw new Error('offline'); return sb.auth.signUp({ email, password, options: { data: { name }, emailRedirectTo: baseUrl() } }); });
+  const res = await busy($('regForm'), async () => { if (!await cloudStart()) throw new Error('offline'); return sb.auth.signUp({ email, password, options: { data: { name, consent_at: new Date().toISOString(), privacy_version: PRIVACY_VERSION }, emailRedirectTo: baseUrl() } }); });
   const { data, error } = res;
   if (error) {
     const k = authErr(error);
@@ -249,18 +294,64 @@ $('forgotBtn').addEventListener('click', async () => {
   const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: baseUrl() }).catch(err => ({ error: err }));
   toast(error ? t(authErr(error)) : t('tResetSent').replace('{email}', email));
 });
-/* карточка по номеру: серверная функция отдаёт только поля, которые владелец разрешил показывать */
-async function fetchPublicCard(id) {
+/* карточка по номеру: серверная функция отдаёт только поля, которые владелец разрешил показывать.
+   На слабой связи страница не должна зависать: попытка длится не больше 8 секунд и повторяется один раз.
+   Если на телефоне есть сохранённая копия, ждём меньше и показываем её. */
+async function fetchPublicCard(id, haveCopy) {
   const h = { apikey: CLOUD.key, 'Content-Type': 'application/json' };
   if (/^eyJ/.test(CLOUD.key)) h.Authorization = 'Bearer ' + CLOUD.key;
-  let r;
-  try { r = await fetch(CLOUD.url + '/rest/v1/rpc/get_card', { method: 'POST', headers: h, body: JSON.stringify({ card_id: id }) }); }
-  catch (err) { throw Object.assign(new Error('net'), { kind: 'cvErrNet' }); }
-  if (!r.ok) throw Object.assign(new Error('net'), { kind: 'cvErrNet' });
-  const j = await r.json().catch(() => null);
-  if (!Array.isArray(j)) throw Object.assign(new Error('gone'), { kind: 'cvErrGone' });
-  return j.map(v => v == null ? '' : String(v));
+  let r = null;
+  for (let i = 0; i < (haveCopy ? 1 : 2) && !r; i++) {
+    const ac = new AbortController(), timer = setTimeout(() => ac.abort(), haveCopy ? 4000 : 8000);
+    try { r = await fetch(CLOUD.url + '/rest/v1/rpc/get_card', { method: 'POST', headers: h, body: JSON.stringify({ card_id: id }), signal: ac.signal, cache: 'no-store' }); if (r.status >= 500) r = null; }
+    catch (err) { r = null; }
+    finally { clearTimeout(timer); }
+  }
+  const j = r && r.ok ? await r.json().catch(() => undefined) : undefined;
+  if (j === undefined) throw Object.assign(new Error('net'), { kind: 'cvErrNet' });
+  if (!Array.isArray(j)) { seenDel(id); throw Object.assign(new Error('gone'), { kind: 'cvErrGone' }); }
+  const v = j.map(x => x == null ? '' : String(x)); seenPut(id, v); return v;
 }
+/* последние открытые карточки остаются на телефоне и открываются без интернета: не больше 5 штук и не дольше 30 дней (об этом сказано в privacy.html) */
+const SEEN_KEY = 'hn_cards_seen', SEEN_MAX = 5, SEEN_MS = 30 * 864e5;
+const seenAll = () => { const a = store.get(SEEN_KEY); return Array.isArray(a) ? a.filter(x => x && x.at > Date.now() - SEEN_MS) : []; };
+const seenGet = id => seenAll().find(x => x.id === id) || null;
+const seenSave = a => { if (a.length) store.set(SEEN_KEY, a.slice(0, SEEN_MAX)); else store.del(SEEN_KEY); };
+const seenPut = (id, v) => seenSave([{ id, v, at: Date.now() }, ...seenAll().filter(x => x.id !== id)]);
+const seenDel = id => seenSave(seenAll().filter(x => x.id !== id));
+if (store.has(SEEN_KEY)) seenSave(seenAll());   // старые копии стираются при каждом открытии сайта
+
+/* ---------- данные и аккаунт: сменить код, скачать данные, удалить аккаунт ---------- */
+/* одно окно для всех необратимых действий: на кнопке написано, что произойдёт; Escape и «Отмена» ничего не меняют */
+function confirmAction(title, text, ok) {
+  const d = $('confirmDlg'); $('confirmH').textContent = t(title); $('confirmP').textContent = t(text); $('confirmOk').textContent = t(ok);
+  return new Promise(done => { d.returnValue = ''; d.addEventListener('close', () => done(d.returnValue === 'ok'), { once: true }); d.showModal(); });
+}
+async function serverCall(btn, fn) {
+  btn.disabled = true;
+  try { const c = await cloudStart(); return c ? await c.rpc(fn) : { error: true }; } catch (err) { return { error: err }; } finally { btn.disabled = false; }
+}
+$('regenBtn').addEventListener('click', async () => {
+  if (!await confirmAction('regenH', 'regenP', 'regenOk')) return;
+  const { data, error } = await serverCall($('regenBtn'), 'regenerate_card_id'), u = me();
+  if (error || !data || !u) { toast(t('eCloud')); return; }
+  u.cardId = String(data); await drawQr(); toast(t('tRegen'));
+});
+$('exportBtn').addEventListener('click', () => {
+  const u = me(); if (!u) return;
+  const data = { app: 'HealthNote', exported_at: new Date().toISOString(), email: session, name: u.name, card: u.card, card_id: u.cardId || null, qr_link: lastText || null, consent_at: u.consentAt || null };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })); a.download = 'healthnote-data.json';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('tExport'));
+});
+$('deleteBtn').addEventListener('click', async () => {
+  if (!session || !await confirmAction('delH', CLOUD ? 'delP' : 'delPLocal', 'delOk')) return;
+  if (CLOUD) {
+    if ((await serverCall($('deleteBtn'), 'delete_my_account')).error) { toast(t('eCloud')); return; }
+    try { await sb.auth.signOut({ scope: 'local' }); } catch (err) {}
+    store.del('hn_auth'); authUid = null; users = {};
+  } else { delete users[session]; store.set('hn_users', users); store.del('hn_session'); }
+  session = null; setImport(null); render(true); scrollTo({ top: 0, behavior: 'instant' }); toast(t('tDeleted'));
+});
 
 /* ---------- медкарта ---------- */
 const F = { name: 'mName', birth: 'mBirth', blood: 'mBlood', allergy: 'mAllergy', allergies: 'mAllergies', meds: 'mMeds', cond: 'mCond', phone: 'mPhone' };
@@ -342,7 +433,7 @@ function render(fresh) {
   $('accountTitle').textContent = t(u ? 'accUserH' : 'accGuestH');
   $('accountLead').textContent = t(u ? (CLOUD ? 'accUserPCloud' : 'accUserP') : 'accGuestP');
   if (u) { $('helloName').textContent = t('hello') + u.name.split(' ')[0]; if (fresh) fillCard(u.card || { name: u.name }); drawQr(); }
-  else { lastText = ''; syncModelQr(); }
+  else { lastText = ''; if (fresh) { fillCard({}); $('qrFrame').textContent = ''; } syncModelQr(); }
   applyImport();
 }
 
@@ -383,7 +474,7 @@ $('aidTabs').addEventListener('click', e => { const b = e.target.closest('.chip'
 const aidTimer = makeTimer({ box: 'timer', val: 'timerVal', arc: 'timerArc', go: 'timerGo', reset: 'timerReset', state: 'timerState' }, () => 300, s => t(s.over ? 'tAlert' : s.run ? 'tRun' : 'tIdle'));
 
 /* ---------- отсканированная карточка ---------- */
-let viewing = null, viewingId = '', cvKey = 'gen';
+let viewing = null, viewingId = '', copyAt = 0, cvKey = 'gen';
 const phoneNum = ph => ((ph || '').match(/\+?\d[\d\s()‑-]{5,}\d/) || [''])[0].replace(/[^\d+]/g, '');
 const HELP_RX = { epi: /эпилеп|судорог|ұстама|epilep|seizure/i, dia: /диабет|гипогл|инсулин|қант|diabet|hypogly|insulin/i,
   heart: /сердц|аритм|кардио|инфаркт|стенокард|жүрек|heart|cardi|arrhythm|pacemaker/i, syn: /обморок|синкоп|талма|тал(у|ып)|faint|syncope/i };
@@ -393,6 +484,8 @@ const cvTimer = makeTimer({ box: 'cvTimer', val: 'cvTimerVal', arc: 'cvTimerArc'
 function fillCardView() {
   if (!viewing) return;
   const [, , name, birth, blood, allergy, meds, cond, phone, sample, allergies] = viewing, own = sample !== '1';
+  $('cvOffline').hidden = !copyAt;
+  if (copyAt) $('cvOffline').textContent = t('cvOffline').replace('{date}', new Date(copyAt).toLocaleString({ ru: 'ru-RU', kk: 'kk-KZ', en: 'en-GB' }[lang], { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }));
   $('cvSample').hidden = own; $('cvName').textContent = name || t('cvNoName');
   $('cvAge').hidden = !birth;
   if (birth) {
@@ -456,7 +549,7 @@ async function route() {
   const seq = ++routeSeq, m = /^#(card|c)-([0-9a-z]+)$/.exec(location.hash);
   closeMenu();
   if (!m) {
-    viewing = null; viewingId = ''; const id = location.hash.slice(1), first = !view;
+    viewing = null; viewingId = ''; copyAt = 0; const id = location.hash.slice(1), first = !view;
     if (setView(id === 'account' ? 'account' : 'landing')) {
       const el = view === 'landing' && id && id !== 'top' && !AUTH_HASH && $(id);
       if (el) el.scrollIntoView({ behavior: 'instant' }); else if (!first) scrollTo({ top: 0, behavior: 'instant' });
@@ -465,7 +558,7 @@ async function route() {
     return;
   }
   setView('card'); scrollTo({ top: 0, behavior: 'instant' });
-  const cloud = m[1] === 'c', demo = !cloud && /^demo(epi|dia|syn|heart)$/.exec(m[2]); viewingId = cloud ? m[2] : '';
+  const cloud = m[1] === 'c', demo = !cloud && /^demo(epi|dia|syn|heart)$/.exec(m[2]); viewingId = cloud ? m[2] : ''; copyAt = 0;
   $('cvNote').dataset.i = cloud || demo ? 'cvNoteCloud' : 'cvNote'; $('cvNote').textContent = t($('cvNote').dataset.i);
   $('cvError').hidden = true;
   try {
@@ -473,7 +566,10 @@ async function route() {
     else if (cloud) {
       if (!CLOUD) throw Object.assign(new Error('off'), { kind: 'cvErrNet' });
       viewing = null; $('ecard').hidden = true; $('cvLoading').hidden = false; $('cvEdit').hidden = $('cvEditNote').hidden = true;
-      const v = await fetchPublicCard(m[2]); if (seq !== routeSeq) return; viewing = v;
+      const copy = seenGet(m[2]); let v;
+      try { v = await fetchPublicCard(m[2], !!copy); if (seq !== routeSeq) return; }
+      catch (err) { if (seq !== routeSeq) return; if (!copy || err.kind !== 'cvErrNet') throw err; v = [...copy.v]; copyAt = copy.at; }
+      viewing = v;
     } else { const v = await decodeCard(m[2]); if (seq !== routeSeq) return; viewing = v; }
     while (viewing.length < 11) viewing.push('');
     $('cvLoading').hidden = true; $('ecard').hidden = false;
@@ -481,12 +577,17 @@ async function route() {
   } catch (err) {
     if (seq !== routeSeq) return;
     viewing = null; $('cvLoading').hidden = true; $('ecard').hidden = true; $('cvError').hidden = false; $('cvEdit').hidden = $('cvEditNote').hidden = true;
-    $('cvErrP').dataset.i = err.kind || 'cvErrP'; $('cvErrP').textContent = t($('cvErrP').dataset.i);
+    $('cvErrP').dataset.i = err.kind || 'cvErrP'; $('cvErrP').textContent = t($('cvErrP').dataset.i); $('cvRetryBox').hidden = err.kind !== 'cvErrNet';
   }
 }
+$('cvRetry').addEventListener('click', route);
+/* связь вернулась, а на экране ошибка или копия: загружаем карточку заново */
+addEventListener('online', () => { if (viewingId && (copyAt || !$('cvError').hidden)) route(); });
+$('cvCountry').addEventListener('change', e => { country = e.target.value; store.set('hn_country', country); applyLang(); });
 addEventListener('hashchange', () => { if (!/access_token=|error_code=/.test(location.hash)) route(); });
-/* карточка-пример открывается с актуальными текстами и при смене языка */
-document.querySelector('.lang').addEventListener('click', () => { const m = /^#card-demo(epi|dia|syn|heart)$/.exec(location.hash); if (m && viewing) { viewing = sampleCard(m[1]); fillCardView(); } });
+/* карточка-пример открывается с актуальными текстами и при смене языка или страны */
+const refreshSample = () => { const m = /^#card-demo(epi|dia|syn|heart)$/.exec(location.hash); if (m && viewing) { viewing = sampleCard(m[1]); fillCardView(); } };
+document.querySelector('.lang').addEventListener('click', refreshSample); $('cvCountry').addEventListener('change', refreshSample);
 
 /* ---------- меню на телефоне ---------- */
 const menuBtn = $('menuBtn'), mobileNav = $('mobileNav');
@@ -531,8 +632,13 @@ function heroMotion() {
 }
 
 /* ---------- запуск ---------- */
-if (CLOUD) { $('noteLocal').dataset.i = 'noteCloud'; $('forgotBtn').hidden = false; }
+if (CLOUD) { $('noteLocal').dataset.i = 'noteCloud'; document.querySelectorAll('[data-cloud]').forEach(el => { el.hidden = false; }); }
 else document.querySelectorAll('[data-local]').forEach(el => { el.dataset.i = el.dataset.local; });
 render(true); applyLang(); route();
 if (CLOUD && view !== 'card' && (AUTH_HASH || store.has('hn_auth'))) cloudStart();
+/* работа без интернета: sw.js хранит копию сайта. На карточке сохраняется только то, что уже загружено для неё самой */
+if ('serviceWorker' in navigator) {
+  const reg = () => setTimeout(() => navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(r => { if (view !== 'card') r.active.postMessage('site'); }).catch(() => {}), 1500);
+  if (document.readyState === 'complete') reg(); else addEventListener('load', reg, { once: true });
+}
 })();

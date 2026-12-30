@@ -2,6 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://vwgnvammuwclzewzvsiz.supabase.co wss://vwgnvammuwclzewzvsiz.supabase.co; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HealthNote. Медицинский браслет с QR‑кодом</title>
 <meta name="description" content="HealthNote: браслет с QR‑кодом для людей, которые могут внезапно потерять сознание. Диагноз, первая помощь и номер близкого открываются камерой телефона за секунды.">
@@ -21,15 +22,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://arsenchulanov1-code.github.io/healthnote/">
 <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="assets/fonts/geologica-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/style.css">
-<script>/* Сервер для аккаунтов и постоянного QR-кода (Supabase). Как его подключить, написано в README.md.
-   url: адрес проекта, например "https://abcdefgh.supabase.co"; key: публичный ключ (Publishable key или anon key).
-   Если оставить пустым, аккаунт хранится только в этом браузере, а данные записаны в самом QR-коде. */
-window.HN_CLOUD={url:"https://vwgnvammuwclzewzvsiz.supabase.co",key:"sb_publishable_D_WvvMReDDeTQEcAVyhg1A_mI6HXP3J"};
-/* нужный экран виден сразу, без мигания главной страницы */
-document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":location.hash==="#account"?"account":"landing";</script>
+<script src="assets/js/config.js"></script>
 <script defer src="vendor/qrcode.min.js"></script>
 <script defer src="assets/js/i18n.js"></script>
 <script defer src="assets/js/app.js"></script>
@@ -42,7 +40,7 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
     <nav class="links" data-i-aria="navAria" aria-label="Разделы"><a href="#how" data-i="navHow">Как работает</a><a href="#bracelet" data-i="navBracelet">Браслет</a><a href="#aid" data-i="navAid">Первая помощь</a><a href="#faq" data-i="navFaq">Вопросы</a></nav>
     <div class="tools">
       <div class="lang" role="group" data-i-aria="langAria" aria-label="Язык сайта">
-        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" aria-label="Қазақша">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="true" lang="ru" aria-label="Русский">РУС</button><button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English">ENG</button>
+        <button type="button" data-lang="kk" aria-pressed="false" lang="kk" title="Қазақша">ҚАЗ</button><button type="button" data-lang="ru" aria-pressed="true" lang="ru" title="Русский">РУС</button><button type="button" data-lang="en" aria-pressed="false" lang="en" title="English">ENG</button>
       </div>
       <a class="btn btn-primary btn-sm cta-head" href="#account" id="headerCta" data-i="ctaCreate">Создать медкарту</a>
       <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileNav" data-i-aria="menuAria" aria-label="Меню"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -165,8 +163,9 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
         <details open><summary><span data-i="q1">Что увидит человек, который отсканирует QR‑код?</span></summary><p data-i="a1">Страница с медкартой: диагноз, что делать при приступе, лекарства, группа крови и кнопка звонка близкому. Чтобы её открыть, нужен интернет.</p></details>
         <details><summary><span data-i="q5">Я нашёл человека с таким браслетом. Что делать?</span></summary><p data-i="a5">Наведите камеру телефона на QR‑код. Откроется страница с диагнозом и инструкцией. Следуйте ей и вызовите скорую по номеру 103.</p></details>
         <details><summary><span data-i="q2" data-local="q2Local">Если данные изменятся, нужен новый QR‑код?</span></summary><p data-i="a2" data-local="a2Local">Нет. Войдите в аккаунт, исправьте медкарту и сохраните её. Тот же код сразу покажет новые данные.</p></details>
+        <details data-cloud hidden><summary><span data-i="q7">Что делать, если браслет потерялся?</span></summary><p data-i="a7">Войдите в аккаунт и нажмите «Сменить QR‑код». Старый код перестанет открывать вашу карточку, а новый можно записать на другой браслет.</p></details>
         <details><summary><span data-i="q6">Браслет подал сигнал случайно. Как его выключить?</span></summary><p data-i="a6">Нажмите кнопку звука. Это нижняя кнопка на боковой стороне корпуса.</p></details>
-        <details><summary><span data-i="q3">Где хранятся мои данные?</span></summary><p data-i="a3" data-local="a3Local">На сервере HealthNote. Менять медкарту можете только вы, а тот, кто сканирует код, видит только поля, которые вы отметили.</p></details>
+        <details><summary><span data-i="q3">Где хранятся мои данные?</span></summary><p data-i="a3" data-local="a3Local">На сервере HealthNote. Менять медкарту можете только вы, а тот, кто сканирует код, видит только поля, которые вы отметили. Скачать или удалить всё можно в кабинете.</p></details>
         <details><summary><span data-i="q4">На каком языке откроется карточка?</span></summary><p data-i="a4">На языке, который был выбран, когда вы создавали код. Человек, который сканирует, может переключить язык в шапке.</p></details>
       </div>
     </div>
@@ -195,6 +194,7 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
             <div class="pw"><input id="regPass" type="password" autocomplete="new-password" minlength="6" required><button type="button" class="eye" data-for="regPass" aria-pressed="false" data-i-aria="showPass" aria-label="Показать пароль"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="meter" id="meter" data-level="0" aria-hidden="true"><i></i><i></i><i></i></div>
             <div class="hint" id="passHint"></div><div class="err" id="regPassErr"></div></div>
+          <div class="field"><div class="consent"><input type="checkbox" id="regConsent" aria-describedby="regConsentErr"><p><label for="regConsent" data-i="consent">Я соглашаюсь на обработку моих персональных данных, в том числе сведений о здоровье, по</label> <a href="privacy.html" target="_blank" rel="noopener" data-i="consentLink">политике конфиденциальности</a></p></div><div class="err" id="regConsentErr"></div></div>
           <button class="btn btn-primary" type="submit" data-i="btnRegister">Создать аккаунт</button>
           <p class="note" id="noteLocal" data-i="noteLocal">Аккаунт сохраняется в этом браузере.</p>
         </form>
@@ -204,7 +204,7 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
             <div class="pw"><input id="logPass" type="password" autocomplete="current-password" required><button type="button" class="eye" data-for="logPass" aria-pressed="false" data-i-aria="showPass" aria-label="Показать пароль"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
             <div class="err" id="logPassErr"></div></div>
           <button class="btn btn-primary" type="submit" data-i="btnLogin">Войти</button>
-          <button class="link" type="button" id="forgotBtn" data-i="forgot" hidden>Забыли пароль?</button>
+          <button class="link" type="button" id="forgotBtn" data-i="forgot" data-cloud hidden>Забыли пароль?</button>
         </form>
       </div>
       <aside class="auth-preview" id="authPreview">
@@ -254,6 +254,12 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
         <div class="ctl"><span id="frameLbl" data-i="qrFrameLbl">Цвет рамки</span><div class="swatches" role="group" aria-labelledby="frameLbl"><button type="button" class="swatch" style="--c:var(--jade)" data-frame="var(--jade)" aria-pressed="true" data-i-aria="frGreen" aria-label="Зелёная рамка"></button><button type="button" class="swatch" style="--c:var(--pink)" data-frame="var(--pink)" aria-pressed="false" data-i-aria="frBlack" aria-label="Графитовая рамка"></button><button type="button" class="swatch" style="--c:var(--sun)" data-frame="var(--sun)" aria-pressed="false" data-i-aria="frYellow" aria-label="Жёлтая рамка"></button><button type="button" class="swatch" style="--c:var(--lilac)" data-frame="var(--lilac)" aria-pressed="false" data-i-aria="frGrey" aria-label="Серая рамка"></button></div></div>
         <p class="note" data-i="qrHint">Наведите камеру телефона на код, и откроется ваша карточка.</p>
       </aside>
+      <section class="panel acc-data" aria-labelledby="accDataH">
+        <h2 id="accDataH" data-i="accData">Данные и аккаунт</h2>
+        <div class="acc-row" data-cloud hidden><p data-i="regenHint">Если браслет потерялся: старый код перестанет открывать карточку.</p><button class="btn btn-ghost btn-sm" type="button" id="regenBtn" data-i="btnRegen">Сменить QR‑код</button></div>
+        <div class="acc-row"><p data-i="exportHint">Файл со всем, что вы ввели, в формате JSON.</p><button class="btn btn-ghost btn-sm" type="button" id="exportBtn" data-i="btnExport">Скачать мои данные</button></div>
+        <div class="acc-row"><p data-i="deleteHint">Аккаунт и медкарта удаляются навсегда.</p><button class="btn btn-ghost btn-sm is-danger" type="button" id="deleteBtn" data-i="btnDelete">Удалить аккаунт</button></div>
+      </section>
     </div>
   </div>
 </section>
@@ -261,12 +267,13 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
 <section class="cardview" id="cardView" hidden>
   <div class="wrap">
     <article class="ecard" id="ecard">
+      <p class="cv-offline" id="cvOffline" role="status" hidden></p>
       <div class="ecard-top">
         <div class="ecard-line"><p class="mc-badge" data-i="cvBadge">Экстренная медкарта</p><span class="sample-flag" id="cvSample" data-i="cardSample" hidden>Пример медкарты</span></div>
         <h1 id="cvName"></h1>
         <p id="cvAge"></p>
       </div>
-      <a class="ecard-103" href="tel:103"><b>103</b><span data-i="cv103">Человеку плохо? Вызовите скорую</span></a>
+      <a class="ecard-103 sos" href="tel:103"><b>103</b><span data-i="cv103">Человеку плохо? Вызовите скорую</span></a>
       <div class="ecard-sec" id="cvCondRow"><span data-i="mCond">Диагноз</span><p id="cvCond"></p></div>
       <div class="ecard-sec is-aid" id="cvAllergyBox"><span data-i="mAllergy">Что делать при приступе</span><p id="cvAllergy"></p></div>
       <div class="ecard-sec is-warn" id="cvAllergiesRow"><span data-i="mAllergies">Аллергии</span><p id="cvAllergies"></p></div>
@@ -282,15 +289,17 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
           <div><h3 data-i="cvTimerH">Засеките время</h3><p class="note" id="cvTimerState" role="status"></p></div>
           <div class="timer-btns"><button class="btn btn-primary" type="button" id="cvTimerGo"></button><button class="btn btn-ghost" type="button" id="cvTimerReset" data-i="tReset">Сбросить</button></div>
         </div>
-        <a class="ecard-103" href="tel:103"><b>103</b><span><span data-i="callLbl">Звоните 103, если</span> <span id="cvCallIf"></span></span></a>
+        <a class="ecard-103 sos" href="tel:103"><b>103</b><span><span data-i="callLbl">Звоните 103, если</span> <span id="cvCallIf"></span></span></a>
       </section>
       <p class="note" id="cvNote" data-i="cvNote">Данные записаны в самом QR‑коде. HealthNote их не хранит. Карточка не заменяет медицинские документы.</p>
     </article>
     <p class="cv-loading" id="cvLoading" data-i="cvLoading" role="status" hidden>Загружаем карточку…</p>
     <article class="ecard" id="cvError" hidden>
       <div class="ecard-top"><h1 data-i="cvErrH">Карточка не открылась</h1><p id="cvErrP" data-i="cvErrP">Ссылка повреждена или обрезана. Попросите владельца показать QR‑код ещё раз.</p></div>
-      <a class="ecard-103" href="tel:103"><b>103</b><span data-i="cv103">Человеку плохо? Вызовите скорую</span></a>
+      <a class="ecard-103 sos" href="tel:103"><b>103</b><span data-i="cv103">Человеку плохо? Вызовите скорую</span></a>
+      <div class="cv-retry" id="cvRetryBox" hidden><button class="btn btn-ghost" type="button" id="cvRetry" data-i="cvRetry">Загрузить ещё раз</button></div>
     </article>
+    <div class="cv-country"><label for="cvCountry" data-i="cvCountry">Номер скорой для страны</label><select id="cvCountry"></select></div>
     <div class="cv-actions"><button class="btn btn-ghost" type="button" id="cvEdit" data-i="cvEdit" hidden>Изменить мою карточку</button><a class="btn btn-ghost" href="#account" data-i="cvCreate">Создать свою карточку</a><a class="btn btn-ghost" href="#top" data-i="cvAbout">Что такое HealthNote</a></div>
     <p class="note" id="cvEditNote" data-i="cvEditNote" hidden>Это ваша карточка? Её можно открыть для правки на любом телефоне: все данные уже записаны в ссылке.</p>
   </div>
@@ -301,12 +310,19 @@ document.documentElement.dataset.view=/^#c(ard)?-/.test(location.hash)?"card":lo
   <div class="wrap">
     <div><a class="logo" href="#top" data-i-aria="logoAria" aria-label="HealthNote, на главную"><svg class="mark" width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 2h14v36H13z" fill="var(--mark-strap)"/><rect x="5" y="6" width="30" height="28" rx="8" fill="var(--green)"/><path d="M10.5 20.5h4.6l2.7-6.8 4.6 13 2.6-6.2h4.5" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="name">HealthNote</span></a><p data-i="footNote">QR‑код не заменяет медицинские документы.</p></div>
     <nav data-i-aria="navAria" aria-label="Разделы"><a href="#how" data-i="navHow">Как работает</a><a href="#bracelet" data-i="navBracelet">Браслет</a><a href="#aid" data-i="navAid">Первая помощь</a><a href="#faq" data-i="navFaq">Вопросы</a></nav>
-    <p class="foot-sos"><span data-i="footSos">Скорая помощь в Казахстане</span> <a href="tel:103">103</a></p>
-    <p class="foot-copy">© 2026 HealthNote</p>
+    <p class="foot-sos"><span data-i="footSos">Скорая помощь</span> <a class="sos" href="tel:103">103</a></p>
+    <p class="foot-copy">© 2026 HealthNote<a href="privacy.html" data-i="privacyLink">Политика конфиденциальности</a></p>
   </div>
 </footer>
 
 <div class="print-sheet" id="printSheet" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<dialog class="confirm" id="confirmDlg" aria-labelledby="confirmH" aria-describedby="confirmP">
+  <form method="dialog">
+    <h2 id="confirmH"></h2>
+    <p id="confirmP"></p>
+    <div class="confirm-btns"><button class="btn btn-ghost" value="cancel" data-i="btnCancel" autofocus>Отмена</button><button class="btn btn-danger" value="ok" id="confirmOk"></button></div>
+  </form>
+</dialog>
 </body>
 </html>
